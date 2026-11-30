@@ -231,5 +231,5 @@ def estimate(flat: Flat):
         "surface_m2": flat.surface_m2,
         "rooms": flat.rooms,
         "price_m2": price_m2,
-        "price_eur": price_m2 * flat.surface_m2,
+        "price_eur": price_m2 * flat.rooms,
     }
