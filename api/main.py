@@ -57,6 +57,14 @@ def welcome():
     return {"message": "Welcome to the Mansarde API", "sales": len(sales)}
 
 
+@app.get("/health", summary="Health check")
+def health():
+    """
+    Answer at once, without reading the data or the model: the website calls it every minute.
+    """
+    return {"status": "ok"}
+
+
 class ArrondissementSummary(BaseModel):
     arrondissement: int
     sales: int
