@@ -1,8 +1,6 @@
 services:
   api:
     build: ./api
-    ports:
-      - "8000:8000"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
@@ -15,9 +13,24 @@ services:
     build: ./dashboard
     environment:
       MANSARDE_API_URL: http://api:8000
-    ports:
-      - "80:8501"
     depends_on:
       api:
         condition: service_healthy
     restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    depends_on:
+      - dashboard
+    restart: unless-stopped
+
+volumes:
+  caddy_data:

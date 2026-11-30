@@ -1,0 +1,9 @@
+# The dashboard, at the address of the server
+{$DOMAIN} {
+	reverse_proxy dashboard:8501
+}
+
+# The API, at the same address with api. in front
+api.{$DOMAIN} {
+	reverse_proxy api:8000
+}
